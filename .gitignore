@@ -1,0 +1,13 @@
+# Fichiers compilés
+*.class
+bin/
+out/
+target/
+build/
+
+# Réglages VS Code
+.vscode/
+
+# Fichiers système
+.DS_Store
+Thumbs.db
