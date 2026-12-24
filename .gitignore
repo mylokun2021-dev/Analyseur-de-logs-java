@@ -10,4 +10,5 @@ build/
 
 # Fichiers système
 .DS_Store
-Thumbs.dbTP_analyseur_de_logs.pdf
+Thumbs.db
+TP_analyseur_de_logs.pdf
