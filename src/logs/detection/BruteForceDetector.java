@@ -1,6 +1,8 @@
 package logs.detection;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.Map;
+import java.util.HashSet;
 import logs.model.*;
 
 public class BruteForceDetector{
@@ -33,6 +35,21 @@ public class BruteForceDetector{
         }
         return IpDictionnary;
 
+    }
+
+    /**
+     * @param une une liste de LogEntry
+     * @return une Set d'adresse Ip suspect qui ont depassé le seuil autorisee
+    */
+    public HashSet<String> suspiciousIps(ArrayList<LogEntry> entries){
+        HashSet<String> ipSuspects = new HashSet<>();
+        Map<String, Integer> dict = this.countFailures(entries);
+        for(Map.Entry<String, Integer> failIp : dict.entrySet()){
+            if(failIp.getValue() >= this.MINIMUMAUTORISEE){
+                ipSuspects.add(failIp.getKey());
+            }
+        }
+        return ipSuspects;
     }
 
 }
