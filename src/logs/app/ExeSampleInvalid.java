@@ -3,6 +3,10 @@ import java.util.ArrayList;
 
 import logs.model.LogEntry;
 import logs.parsing.LogParser;
+import logs.detection.BruteForceDetector;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
 
 public class ExeSampleInvalid{
 
@@ -15,6 +19,23 @@ public class ExeSampleInvalid{
         }
         int lines = entries.size() + parser.getInvalidLines();
         System.out.println(lines);
+
+        BruteForceDetector detecteur = new BruteForceDetector(5);
+
+
+        HashMap<String, Integer> echecs = detecteur.countFailures(entries);
+        HashSet<String> ipSuspects = detecteur.suspiciousIps(entries);
+        System.out.println("Voici les ips et le nombre de fois ou ils ont tenté de se connecté sans success");
+        for (Map.Entry<String, Integer> ips : echecs.entrySet()){
+            System.out.println(ips.getKey() + "," + ips.getValue() + "\n");
+        }
+
+        System.out.println("Voici les IPs suspectes");
+        for (String ip : ipSuspects){
+          System.out.println(ip + "\n");  
+        }
+        
+
         
     }
 

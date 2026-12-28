@@ -24,6 +24,8 @@ public class Main {
 
         System.out.println(parser.parseFile("src/sample_invalid.log"));
 
+        
+
 
     }
 }
