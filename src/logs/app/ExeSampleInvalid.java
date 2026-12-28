@@ -12,7 +12,8 @@ public class ExeSampleInvalid{
 
     public static void main(String[] args){
         LogParser parser = new LogParser();
-        ArrayList<LogEntry> entries = parser.parseFile("src/sample.log");
+        //ArrayList<LogEntry> entries = parser.parseFile("src/sample.log"); j'ai changé pour que le chemin du fichier à parser ne soit pas entree en dure
+        ArrayList<LogEntry> entries = parser.parseFile(args[0]);
 
         for(LogEntry line : entries){
             System.out.println(line + "\n");
@@ -20,7 +21,8 @@ public class ExeSampleInvalid{
         int lines = entries.size() + parser.getInvalidLines();
         System.out.println(lines);
 
-        BruteForceDetector detecteur = new BruteForceDetector(5);
+       // BruteForceDetector detecteur = new BruteForceDetector(5); j'ai changé aussi cette ligne pour que le seuil ne soit pas entré en dure
+        BruteForceDetector detecteur = new BruteForceDetector(Integer.parseInt(args[1]));
 
 
         HashMap<String, Integer> echecs = detecteur.countFailures(entries);
