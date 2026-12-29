@@ -37,6 +37,12 @@ public class ExeSampleInvalid{
           System.out.println(ip + "\n");  
         }
         
+        System.out.println("Voici pour chaque Ip ses Users");
+        HashMap<String, HashSet<String>> userSuspects = detecteur.usernamesTried(entries);
+        for(Map.Entry<String, HashSet<String>> ipsUsers : userSuspects.entrySet()){
+            System.out.println(ipsUsers + "\n");
+        }
+        
 
         
     }

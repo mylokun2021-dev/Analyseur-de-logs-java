@@ -52,4 +52,28 @@ public class BruteForceDetector{
         return ipSuspects;
     }
 
+    /**
+     * @param une liste de LogEntry
+     * @return une Map sous forme HashMap<String, HashSet<String>> qui represente pour chaque ip les utilisateur 
+     * differents utilise par l'Ip
+    */
+    public HashMap<String, HashSet<String>> usernamesTried(ArrayList<LogEntry> entries){
+        HashMap<String, HashSet<String>> dict  = new HashMap<>();
+        for(LogEntry entrie : entries){
+            if(dict.containsKey(entrie.getIp())){
+                dict.get(entrie.getIp()).add(entrie.getUserName());// tres compliqué 
+                // dict.get(entrie.getIp()) retourne le set qui est creer dans le else quand l'ip n'est pas encore dans la map
+                // et .add(entrie.getUserName()) ajoute au set l'user de cette iteration (si deja dans le set ne compte pas)
+                
+            }else{
+                HashSet<String> set = new HashSet<>();
+                set.add(entrie.getUserName());
+                dict.put(entrie.getIp(), set);
+
+            }
+        }
+
+        return dict;
+    }
+
 }
