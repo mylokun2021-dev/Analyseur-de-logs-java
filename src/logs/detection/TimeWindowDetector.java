@@ -5,6 +5,7 @@ import java.util.Map;
 import java.util.HashSet;
 import logs.model.*;
 import java.time.LocalDateTime;
+import java.time.Duration;
 import static java.util.Collections.sort;
 
 
@@ -47,6 +48,27 @@ public class TimeWindowDetector{
         }
 
         return dict;
+    }
+
+    /**
+     * @param une liste de date triees
+     * @return true si la liste contient des dates qui se retrouve dans la fenetre de temps pour etre considerer
+     * comme une menace 
+    */
+    public boolean hasBurst(ArrayList<LocalDateTime> listeDeDateTriees){
+        for(int i = 0; i<listeDeDateTriees.size(); i++){
+            int debut = i;
+            int fin = i + this.MINIMUMAUTORISEE - 1;
+            if(fin < listeDeDateTriees.size() && Duration.between(listeDeDateTriees.get(debut), listeDeDateTriees.get(fin)).getSeconds() <= this.fenetreDeTemps){
+                // à la ligne qui precede il se passe beaucoup de choses 
+                //fin < listeDeDateTriees.size() verifie si fin ne depasse pas la liste
+                // Duration.between(listeDeDateTriees.get(debut), listeDeDateTriees.get(fin)).getSeconds() 
+                //retourne la duree entre deux date 
+                //<= this.fenetreDeTemps compare à la fenetre de temps 
+                return true;
+            }
+        }
+        return false;
     }
 
 
