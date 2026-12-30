@@ -9,7 +9,7 @@ public class BruteForceDetector{
     private final int MINIMUMAUTORISEE ;// le nombre à partir du quel on considère que c'est une intrusion
 
     public BruteForceDetector(int minimumAutorisee){
-        if(minimumAutorisee < 0){
+        if(minimumAutorisee <= 0){
         throw new IllegalArgumentException("la valeur doit etre positive");
         }
         this.MINIMUMAUTORISEE = minimumAutorisee;
