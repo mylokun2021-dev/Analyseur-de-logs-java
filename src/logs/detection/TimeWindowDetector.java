@@ -23,7 +23,7 @@ public class TimeWindowDetector{
     }
     /**
      * @param une liste de LogEntry
-     * @return une map pour chaqur ip sans success de connection une liste triees des dates de tentatives de connections 
+     * @return une map pour chaque ip sans success de connection une liste triees des dates de tentatives de connections 
     */
     public HashMap<String, ArrayList<LocalDateTime>> failureTimes(ArrayList<LogEntry> entries){
         HashMap<String, ArrayList<LocalDateTime>> dict  = new HashMap<>();
@@ -69,6 +69,17 @@ public class TimeWindowDetector{
             }
         }
         return false;
+    }
+
+    public HashSet<String> suspiciousIps(ArrayList<LogEntry> entries){
+        HashSet<String> ipSuspects = new HashSet<>();
+        Map<String,ArrayList<LocalDateTime> > dict = this.failureTimes(entries);
+        for(Map.Entry<String, ArrayList<LocalDateTime>> failIp : dict.entrySet()){
+            if(this.hasBurst(failIp.getValue())){
+                ipSuspects.add(failIp.getKey());
+            }
+        }
+        return ipSuspects;
     }
 
 
